@@ -3,25 +3,26 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Anusuya S — AI & Data Science</title>
+<title>Anusuya S — Full Stack Developer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Manrope:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #0a0a08;
-    --bg2: #111110;
-    --bg3: #1a1a17;
-    --cream: #f5f0e8;
-    --gold: #c9a96e;
-    --gold2: #e8c98a;
-    --rust: #c4622d;
-    --sage: #8a9e7a;
-    --text: #d8d0c0;
-    --muted: #6b6555;
-    --border: rgba(201,169,110,0.15);
-    --font-serif: 'Cormorant Garamond', Georgia, serif;
+    --bg: #f5f4f0;
+    --bg2: #e9edf5;
+    --bg3: #ffffff;
+    --cream: #13213b;
+    --gold: #304ffe;
+    --gold2: #2039d5;
+    --rust: #a4d65e;
+    --sage: #3f6b55;
+    --text: #34425a;
+    --muted: #627089;
+    --border: rgba(19,33,59,0.13);
+    --on-dark: #f5f7fc;
+    --font-serif: 'Space Grotesk', sans-serif;
     --font-mono: 'DM Mono', monospace;
-    --font-sans: 'Outfit', sans-serif;
+    --font-sans: 'Manrope', sans-serif;
   }
 
   *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -32,10 +33,10 @@
     background: var(--bg);
     color: var(--text);
     font-family: var(--font-sans);
-    font-weight: 300;
+    font-weight: 400;
     line-height: 1.7;
     overflow-x: hidden;
-    cursor: none;
+    cursor: auto;
   }
 
   /* Custom cursor */
@@ -68,7 +69,7 @@
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
     pointer-events: none;
     z-index: 9997;
-    opacity: 0.35;
+    opacity: 0.12;
   }
 
   /* NAV */
@@ -83,7 +84,7 @@
     transition: background 0.4s ease, backdrop-filter 0.4s ease;
   }
   nav.scrolled {
-    background: rgba(10,10,8,0.85);
+    background: rgba(245,244,240,0.9);
     backdrop-filter: blur(20px);
     border-bottom: 1px solid var(--border);
   }
@@ -104,7 +105,7 @@
   .nav-links a {
     font-family: var(--font-mono);
     font-size: 0.72rem;
-    color: #9ca3af;
+    color: var(--muted);
     font-weight: 500;
     text-decoration: none;
     letter-spacing: 0.12em;
@@ -117,45 +118,44 @@
     position: absolute;
     bottom: -2px; left: 0;
     width: 0; height: 2px;
-    background: #ff6000;
+    background: var(--gold);
     transition: width 0.3s ease;
   }
-  .nav-links a:hover { 
-    color: #ff6000 !important; 
-    text-shadow: 0 0 8px rgba(255,96,0,0.5);
-  }
+  .nav-links a:hover { color: var(--gold2); }
   .nav-links a:hover::after { width: 100%; }
-  .nav-toggle { display: none; flex-direction: column; gap: 5px; cursor: none; }
+  .nav-toggle { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
   .nav-toggle span { width: 24px; height: 1px; background: var(--text); transition: all 0.3s; }
 
   /* HERO */
   #hero {
     min-height: 100vh;
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+    gap: clamp(2rem, 5vw, 6rem);
     align-items: center;
     position: relative;
-    padding: 0 3rem;
+    padding: 8rem clamp(1.5rem, 7vw, 7rem);
     overflow: hidden;
   }
   .hero-bg {
     position: absolute;
     inset: 0;
     background:
-      radial-gradient(ellipse 60% 50% at 70% 50%, rgba(201,169,110,0.06) 0%, transparent 60%),
-      radial-gradient(ellipse 40% 60% at 20% 80%, rgba(196,98,45,0.04) 0%, transparent 50%);
+      radial-gradient(ellipse 45% 60% at 78% 48%, rgba(48,79,254,0.12) 0%, transparent 68%),
+      radial-gradient(ellipse 40% 50% at 10% 85%, rgba(164,214,94,0.12) 0%, transparent 60%);
   }
   .hero-grid-lines {
     position: absolute;
     inset: 0;
     background-image:
-      linear-gradient(rgba(201,169,110,0.03) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(201,169,110,0.03) 1px, transparent 1px);
+      linear-gradient(rgba(19,33,59,0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(19,33,59,0.035) 1px, transparent 1px);
     background-size: 60px 60px;
   }
   .hero-content {
     position: relative;
     z-index: 2;
-    max-width: 900px;
+    max-width: 680px;
   }
   .hero-tag {
     font-family: var(--font-mono);
@@ -170,10 +170,17 @@
     opacity: 0;
     animation: fadeUp 0.8s 0.2s forwards;
   }
-  .hero-tag::before { content: ''; width: 40px; height: 1px; background: var(--gold); }
+  .hero-tag::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--sage);
+    box-shadow: 0 0 14px rgba(63,107,85,0.35);
+  }
   .hero-name {
     font-family: var(--font-serif);
-    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-size: clamp(3.4rem, 6.5vw, 6.4rem);
     font-weight: 300;
     line-height: 0.95;
     color: var(--cream);
@@ -214,8 +221,8 @@
   }
   .btn-primary {
     padding: 0.85rem 2rem;
-    background: #1f2937;
-    color: #f3f4f6;
+    background: var(--gold);
+    color: var(--bg);
     font-family: var(--font-mono);
     font-size: 0.72rem;
     letter-spacing: 0.12em;
@@ -224,20 +231,22 @@
     transition: all 0.3s;
     position: relative;
     overflow: hidden;
-    border: 1px solid #4b5563;
+    border: 1px solid var(--gold);
+    border-radius: 5px;
+    font-weight: 500;
   }
   .btn-primary::before {
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(45deg, #10b981, #059669);
+    background: linear-gradient(45deg, var(--gold2), var(--gold));
     transform: translateX(-100%);
     transition: transform 0.3s;
   }
   .btn-primary:hover::before { transform: translateX(0); }
   .btn-primary:hover {
-    background: #10b981;
-    border-color: #059669;
+    background: var(--gold2);
+    border-color: var(--gold2);
   }
   .btn-primary span { position: relative; z-index: 1; }
   .btn-outline {
@@ -250,42 +259,103 @@
     text-transform: uppercase;
     text-decoration: none;
     transition: all 0.3s;
+    border-radius: 5px;
   }
   .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
 
   .hero-photo {
-    position: absolute;
-    right: 6%;
-    top: 50%;
-    transform: translateY(-50%);
-    width: clamp(180px, 20vw, 280px);
+    width: min(100%, 430px);
+    justify-self: center;
+    position: relative;
     z-index: 2;
+    perspective: 1100px;
     opacity: 0;
-    animation: fadeIn 1.2s 1.2s forwards;
+    animation: fadeIn 1.2s 0.5s forwards;
+  }
+  .hero-photo-scene {
+    position: relative;
+    width: 100%;
+    padding: 1.5rem 1.2rem 1.5rem 0;
+    isolation: isolate;
+  }
+  .hero-photo-scene::before {
+    content: '';
+    position: absolute;
+    width: 82%;
+    aspect-ratio: 1;
+    top: 8%;
+    left: 8%;
+    border-radius: 50%;
+    background: rgba(48,79,254,0.12);
+    filter: blur(55px);
+    z-index: -2;
+  }
+  .photo-orbit {
+    position: absolute;
+    inset: 8% 2% 5% 5%;
+    border: 1px solid rgba(48,79,254,0.28);
+    border-radius: 48% 48% 42% 42%;
+    transform: rotate(12deg);
+    z-index: -1;
   }
   .hero-photo-frame {
     position: relative;
-    width: 100%;
+    width: 88%;
+    margin: 0 auto;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.9);
+    border-radius: 46% 46% 18px 18px;
+    background: #eeeae6;
+    box-shadow: 22px 26px 0 -12px rgba(48,79,254,0.2), 0 32px 80px rgba(19,33,59,0.2);
+    transform: rotateY(-9deg) rotateX(2deg);
+    transform-style: preserve-3d;
+    transition: transform 0.6s cubic-bezier(.2,.8,.2,1), box-shadow 0.6s ease;
   }
-  .hero-photo-frame::before {
-    content: '';
-    position: absolute;
-    inset: -12px;
-    border: 1px solid var(--border);
-    z-index: -1;
+  .hero-photo:hover .hero-photo-frame {
+    transform: rotateY(0) rotateX(0) translateY(-5px);
+    box-shadow: 14px 20px 0 -12px rgba(48,79,254,0.28), 0 40px 90px rgba(19,33,59,0.24);
   }
   .hero-photo-frame::after {
     content: '';
     position: absolute;
-    inset: -6px;
-    border: 1px solid rgba(201,169,110,0.08);
-    z-index: -1;
+    inset: 40% 0 0;
+    background: linear-gradient(180deg, transparent 62%, rgba(19,33,59,0.18));
+    pointer-events: none;
   }
   .hero-photo img {
     width: 100%;
     display: block;
-    filter: grayscale(20%) contrast(1.05);
+    aspect-ratio: 0.72;
     object-fit: cover;
+    object-position: center 24%;
+  }
+  .photo-chip {
+    position: absolute;
+    z-index: 3;
+    padding: 0.75rem 1rem;
+    border: 1px solid rgba(48,79,254,0.18);
+    border-radius: 10px;
+    background: rgba(255,255,255,0.94);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 14px 34px rgba(19,33,59,0.14);
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    line-height: 1.5;
+    letter-spacing: 0.08em;
+    color: var(--cream);
+    animation: float 5s ease-in-out infinite;
+  }
+  .photo-chip span {
+    display: block;
+    color: var(--gold);
+    font-size: 0.55rem;
+    letter-spacing: 0.14em;
+  }
+  .photo-chip-top { top: 17%; right: -2%; }
+  .photo-chip-bottom { bottom: 11%; left: -3%; animation-delay: -2.5s; }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-9px); }
   }
 
   /* SECTIONS */
@@ -358,7 +428,7 @@
     transition: height 0.4s;
   }
   .stat-card:hover::before { height: 100%; }
-  .stat-card:hover { border-color: rgba(201,169,110,0.3); }
+  .stat-card:hover { border-color: rgba(48,79,254,0.3); }
   .stat-num {
     font-family: var(--font-serif);
     font-size: 2.5rem;
@@ -389,7 +459,7 @@
     transition: all 0.3s;
   }
   .skill-group:hover {
-    border-color: rgba(201,169,110,0.25);
+    border-color: rgba(48,79,254,0.25);
     background: var(--bg3);
     transform: translateY(-4px);
   }
@@ -420,7 +490,7 @@
   .skill-tag:hover {
     border-color: var(--gold);
     color: var(--gold);
-    background: rgba(201,169,110,0.05);
+    background: rgba(48,79,254,0.05);
   }
 
   /* EXPERIENCE */
@@ -430,9 +500,13 @@
     display: grid;
     grid-template-columns: 200px 1fr;
     gap: 3rem;
-    padding: 3rem 0;
-    border-bottom: 1px solid var(--border);
+    padding: 2rem;
+    margin-bottom: 1rem;
+    border: 1px solid var(--border);
+    background: linear-gradient(135deg, rgba(255,255,255,0.92), rgba(233,237,245,0.92));
+    border-radius: 14px;
     position: relative;
+    transition: all 0.35s ease;
   }
   .exp-item::before {
     content: '';
@@ -442,7 +516,11 @@
     background: var(--gold);
     transition: width 0.6s ease;
   }
-  .exp-item:hover::before { width: 100%; }
+  .exp-item:hover {
+    border-color: rgba(48,79,254,0.32);
+    transform: translateY(-3px);
+  }
+  .exp-item:hover::before { width: calc(100% - 4rem); }
   .exp-date {
     font-family: var(--font-mono);
     font-size: 0.7rem;
@@ -491,6 +569,7 @@
     background: var(--bg2);
     border: 1px solid var(--border);
     padding: 2rem;
+    border-radius: 14px;
     position: relative;
     overflow: hidden;
     transition: all 0.35s ease;
@@ -509,7 +588,7 @@
     transition: transform 0.4s ease;
   }
   .project-card:hover {
-    border-color: rgba(201,169,110,0.25);
+    border-color: rgba(48,79,254,0.25);
     transform: translateY(-6px);
     background: var(--bg3);
   }
@@ -574,7 +653,7 @@
     content: '';
     width: 7px; height: 7px;
     border-radius: 50%;
-    background: var(--sage);
+    background: var(--dot, var(--sage));
   }
   .project-links { display: flex; gap: 0.8rem; }
   .project-link {
@@ -589,7 +668,7 @@
     transition: all 0.2s;
   }
   .project-link:hover { background: var(--gold); color: var(--bg); border-color: var(--gold); }
-  .project-link.demo { color: var(--sage); border-color: rgba(138,158,122,0.3); }
+  .project-link.demo { color: var(--sage); border-color: rgba(63,107,85,0.3); }
   .project-link.demo:hover { background: var(--sage); color: var(--bg); border-color: var(--sage); }
 
   /* Skeleton */
@@ -641,7 +720,7 @@
     transform-origin: left;
     transition: transform 0.4s;
   }
-  .edu-card:hover { border-color: rgba(201,169,110,0.25); transform: translateY(-4px); }
+  .edu-card:hover { border-color: rgba(48,79,254,0.25); transform: translateY(-4px); }
   .edu-card:hover::before { transform: scaleX(1); }
   .edu-year {
     font-family: var(--font-mono);
@@ -668,7 +747,7 @@
     font-size: 0.8rem;
     color: var(--sage);
     padding: 0.3rem 0.8rem;
-    border: 1px solid rgba(138,158,122,0.3);
+    border: 1px solid rgba(63,107,85,0.3);
     display: inline-block;
   }
 
@@ -713,7 +792,7 @@
 
   /* CONTACT */
   #contact {
-    background: var(--bg2);
+    background: var(--cream);
     text-align: center;
     position: relative;
     overflow: hidden;
@@ -723,21 +802,21 @@
     position: absolute;
     inset: 0;
     background:
-      radial-gradient(ellipse 50% 40% at 50% 100%, rgba(201,169,110,0.05) 0%, transparent 60%);
+      radial-gradient(ellipse 50% 40% at 50% 100%, rgba(164,214,94,0.14) 0%, transparent 60%);
   }
   .contact-inner { position: relative; z-index: 2; max-width: 600px; margin: 0 auto; }
   .contact-tagline {
     font-family: var(--font-serif);
     font-size: clamp(2rem, 5vw, 3.5rem);
-    color: var(--cream);
+    color: var(--on-dark);
     font-style: italic;
     font-weight: 300;
     line-height: 1.2;
     margin-bottom: 1.5rem;
   }
-  .contact-tagline em { color: var(--gold); }
+  .contact-tagline em { color: var(--rust); }
   .contact-sub {
-    color: var(--muted);
+    color: rgba(245,247,252,0.72);
     margin-bottom: 3rem;
     font-size: 0.95rem;
   }
@@ -752,15 +831,15 @@
     align-items: center;
     gap: 0.6rem;
     padding: 0.9rem 1.8rem;
-    border: 1px solid var(--border);
-    color: var(--text);
+    border: 1px solid rgba(245,247,252,0.24);
+    color: var(--on-dark);
     text-decoration: none;
     font-family: var(--font-mono);
     font-size: 0.72rem;
     letter-spacing: 0.08em;
     transition: all 0.3s;
   }
-  .contact-link:hover { border-color: var(--gold); color: var(--gold); background: rgba(201,169,110,0.05); }
+  .contact-link:hover { border-color: var(--rust); color: var(--rust); background: rgba(164,214,94,0.08); }
   .contact-link svg { width: 14px; height: 14px; fill: currentColor; }
 
   /* FOOTER */
@@ -803,7 +882,8 @@
 
   /* RESPONSIVE */
   @media (max-width: 1024px) {
-    .hero-photo { display: none; }
+    #hero { grid-template-columns: minmax(0, 1fr) minmax(280px, 0.78fr); gap: 2rem; }
+    .hero-photo { width: min(100%, 360px); }
     .about-grid { grid-template-columns: 1fr; gap: 3rem; }
     .skills-container { grid-template-columns: 1fr 1fr; }
     .education-list { grid-template-columns: 1fr; }
@@ -817,7 +897,7 @@
       flex-direction: column;
       position: fixed;
       inset: 0;
-      background: rgba(10,10,8,0.97);
+      background: rgba(19,33,59,0.97);
       justify-content: center;
       align-items: center;
       gap: 2.5rem;
@@ -826,11 +906,38 @@
     .nav-links.open a { font-size: 1.1rem; }
     .nav-toggle { display: flex; z-index: 100; }
     section { padding: 5rem 1.5rem; }
-    #hero { padding: 0 1.5rem; }
+    #hero {
+      min-height: auto;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      padding: 8rem 1.5rem 4rem;
+    }
+    .hero-content { max-width: 620px; }
+    .hero-desc { margin-bottom: 2rem; }
+    .hero-photo { width: min(82vw, 350px); margin: 0 auto; }
+    .hero-photo-scene { padding-right: 0.8rem; }
+    .photo-chip-top { right: -1%; }
+    .photo-chip-bottom { left: -1%; }
     .skills-container { grid-template-columns: 1fr; }
     .exp-item { grid-template-columns: 1fr; gap: 0.8rem; }
     footer { flex-direction: column; gap: 0.5rem; text-align: center; }
   }
+  @media (max-width: 420px) {
+    .hero-name { font-size: clamp(3rem, 15vw, 4rem); }
+    .photo-chip { padding: 0.6rem 0.7rem; font-size: 0.55rem; }
+    .photo-chip span { font-size: 0.5rem; }
+    .hero-cta { gap: 0.75rem; }
+    .btn-primary, .btn-outline { padding: 0.8rem 1rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      scroll-behavior: auto !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+  :focus-visible { outline: 2px solid var(--gold2); outline-offset: 4px; }
 </style>
 </head>
 <body>
@@ -859,11 +966,11 @@
   <div class="hero-bg"></div>
   <div class="hero-grid-lines"></div>
   <div class="hero-content">
-    <div class="hero-tag">Available for opportunities</div>
+    <div class="hero-tag">Available for full-time opportunities</div>
     <h1 class="hero-name">Anu<em>suya</em>.S</h1>
-    <p class="hero-title">AI & Data Science Engineer</p>
+    <p class="hero-title">Full Stack Developer · AI &amp; Data Science</p>
     <p class="hero-desc">
-      B.Tech graduate passionate about building intelligent systems — from loan prediction models to full-stack freelancing platforms. Driven by curiosity, data, and a love for solving real problems.
+      Full Stack Developer who builds accessible, scalable web applications with React, TypeScript, Node.js, and PostgreSQL — from polished user interfaces to reliable REST APIs.
     </p>
     <div class="hero-cta">
       <a href="#projects" class="btn-primary"><span>View My Work</span></a>
@@ -871,8 +978,13 @@
     </div>
   </div>
   <div class="hero-photo">
-    <div class="hero-photo-frame">
-      <img src="C:\Users\ELCOT\Pictures\Camera Roll\photo.jpg" alt="Anusuya S" onerror="this.parentElement.parentElement.style.display='none'">
+    <div class="hero-photo-scene">
+      <div class="photo-orbit" aria-hidden="true"></div>
+      <div class="hero-photo-frame">
+        <img src="assets/profile.jpg" alt="Anusuya S, Full Stack Developer">
+      </div>
+      <div class="photo-chip photo-chip-top"><span>BUILDING WITH</span>React · TypeScript</div>
+      <div class="photo-chip photo-chip-bottom"><span>FULL STACK</span>Developer</div>
     </div>
   </div>
 </section>
@@ -886,8 +998,8 @@
   </div>
   <div class="about-grid">
     <div class="about-text reveal">
-      <p>Fresher B.Tech graduate in Artificial Intelligence and Data Science, shaping intelligent solutions at the intersection of code and curiosity.</p>
-      <p>With hands-on experience in Python, Django, and Machine Learning, I've built end-to-end projects that tackle real-world challenges. From financial prediction models to full-stack collaborative platforms — I love seeing ideas turn into products.</p>
+      <p>Full Stack Developer and B.Tech graduate in Artificial Intelligence and Data Science, building reliable products at the intersection of engineering and user experience.</p>
+      <p>My experience spans React and TypeScript interfaces, Node.js and Express REST APIs, PostgreSQL, Django, and machine learning. I enjoy turning complex workflows into clean, maintainable, and measurable digital solutions.</p>
       <p>When I'm not coding, I'm competing — district-level hockey and inter-college tennis champion. I bring the same strategic mindset and perseverance to every engineering challenge I tackle.</p>
     </div>
     <div class="about-stats reveal reveal-delay-2">
@@ -904,7 +1016,7 @@
         <div class="stat-label">Industry Internship</div>
       </div>
       <div class="stat-card">
-        <div class="stat-num">4+</div>
+        <div class="stat-num">8+</div>
         <div class="stat-label">Technical Skills</div>
       </div>
     </div>
@@ -922,20 +1034,23 @@
     <div class="skill-group reveal">
       <div class="skill-group-title">Languages</div>
       <div class="skill-tags">
+        <span class="skill-tag">TypeScript</span>
+        <span class="skill-tag">JavaScript</span>
         <span class="skill-tag">Python</span>
         <span class="skill-tag">Java</span>
         <span class="skill-tag">SQL</span>
-        <span class="skill-tag">HTML</span>
-        <span class="skill-tag">CSS</span>
       </div>
     </div>
     <div class="skill-group reveal reveal-delay-1">
       <div class="skill-group-title">Frameworks & Tools</div>
       <div class="skill-tags">
+        <span class="skill-tag">React.js</span>
+        <span class="skill-tag">Node.js</span>
+        <span class="skill-tag">Express.js</span>
+        <span class="skill-tag">PostgreSQL</span>
         <span class="skill-tag">Django</span>
         <span class="skill-tag">MySQL</span>
         <span class="skill-tag">REST APIs</span>
-        <span class="skill-tag">JavaScript</span>
       </div>
     </div>
     <div class="skill-group reveal reveal-delay-2">
@@ -985,37 +1100,26 @@
   </div>
   <div class="experience-list">
     <div class="exp-item reveal">
+      <div class="exp-date">June 2026<br>— Nov 2026</div>
+      <div class="exp-right">
+        <div class="exp-company">Ulagi IT Services Pvt. Ltd</div>
+        <div class="exp-role">Full Stack Developer Intern · Tirunelveli</div>
+        <ul class="exp-bullets">
+          <li>Developed enterprise web application features using React.js and TypeScript.</li>
+          <li>Built and maintained ITSM modules for incident tracking, ticket management, service requests, and status monitoring.</li>
+          <li>Integrated REST APIs with Node.js and Express.js and worked with PostgreSQL for database operations, debugging, and application improvements.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
       <div class="exp-date">July 2024<br>— Aug 2024</div>
       <div class="exp-right">
         <div class="exp-company">PineSphere Solutions</div>
-        <div class="exp-role">Frontend & Backend Intern · Coimbatore</div>
+        <div class="exp-role">Frontend &amp; Backend Intern · Coimbatore</div>
         <ul class="exp-bullets">
-          <li>Gained hands-on experience with HTML, CSS, JavaScript (frontend) and Django, MySQL (backend) development.</li>
-          <li>Designed and implemented a complete blog website with user authentication, database management, and RESTful API integration.</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="exp-item reveal">
-      <div class="exp-date">Jul 2024<br>— May 2025</div>
-      <div class="exp-right">
-        <div class="exp-company">Freelancing Forum</div>
-        <div class="exp-role">Full-Stack Project · Personal Build</div>
-        <ul class="exp-bullets">
-          <li>Built an interactive platform for seamless knowledge sharing between users and freelancers.</li>
-          <li>Users can post project queries; freelancers offer solutions — a complete end-to-end collaborative tool.</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="exp-item reveal">
-      <div class="exp-date">Jul 2024<br>— Aug 2024</div>
-      <div class="exp-right">
-        <div class="exp-company">Loan Eligibility Calculator</div>
-        <div class="exp-role">ML Project · Personal Build</div>
-        <ul class="exp-bullets">
-          <li>Built a prediction model that assesses loan applicants' likelihood of approval by analyzing key financial data.</li>
-          <li>Enhances decision-making for lenders, reduces default risks, and ensures fair lending practices.</li>
+          <li>Gained practical experience in responsive frontend development and Django-based backend systems.</li>
+          <li>Designed a complete blog application with authentication, database management, and REST API integration.</li>
         </ul>
       </div>
     </div>
@@ -1026,7 +1130,7 @@
 <section id="projects">
   <div class="section-header reveal">
     <span class="section-num">04</span>
-    <h2 class="section-title">GitHub Projects</h2>
+    <h2 class="section-title">Featured Projects</h2>
     <div class="section-line"></div>
   </div>
   <div class="projects-grid" id="projectsGrid">
@@ -1153,7 +1257,7 @@
 
 <footer>
   <p>© 2026 Anusuya S — Built with care</p>
-  <p>AI & Data Science · Coimbatore, India</p>
+  <p>Full Stack Development · Coimbatore, India</p>
 </footer>
 
 <script>
@@ -1203,6 +1307,34 @@ reveals.forEach(el => observer.observe(el));
 // --- GITHUB PROJECTS ---
 async function fetchProjects() {
   const grid = document.getElementById('projectsGrid');
+  const featuredProject = `
+    <div class="project-card reveal">
+      <div class="project-card-top">
+        <div class="project-icon">EC</div>
+        <div class="project-meta"><span class="project-stars">Frontend</span></div>
+      </div>
+      <div class="project-name">Frontend Ecommerce</div>
+      <div class="project-desc">Frontend e-commerce project, deployed on GitHub Pages.</div>
+      <div class="project-footer">
+        <span class="project-lang" style="--dot:#304FFE">Live project</span>
+        <div class="project-links">
+          <a href="https://anusuyasanjeevirajan.github.io/frontend-ecommerce/" class="project-link demo" target="_blank" rel="noopener">Live</a>
+          <a href="https://github.com/AnusuyaSanjeevirajan/frontend-ecommerce" class="project-link" target="_blank" rel="noopener">View →</a>
+        </div>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-card-top">
+        <div class="project-icon">IT</div>
+        <div class="project-meta"><span class="project-stars">Enterprise</span></div>
+      </div>
+      <div class="project-name">ITSM Enterprise Application</div>
+      <div class="project-desc">Enterprise incident tracking and service management platform with ticket workflows, status monitoring, REST API integrations, and PostgreSQL-backed operations.</div>
+      <div class="project-footer">
+        <span class="project-lang" style="--dot:#3178C6">React · Node · PostgreSQL</span>
+      </div>
+    </div>
+  `;
   const lang_colors = {
     Python: '#3776AB', JavaScript: '#F7DF1E', Java: '#007396',
     HTML: '#E34F26', CSS: '#1572B6', TypeScript: '#3178C6',
@@ -1214,7 +1346,7 @@ async function fetchProjects() {
     const repos = await res.json();
     if (!repos.length) throw new Error('No repos');
     
-    grid.innerHTML = repos.map(r => {
+    grid.innerHTML = featuredProject + repos.map(r => {
       const lang = r.language || '';
       const dot_color = lang_colors[lang] || '#8a9e7a';
       const desc = r.description || 'No description provided.';
@@ -1246,7 +1378,7 @@ async function fetchProjects() {
     grid.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
   } catch(err) {
-    grid.innerHTML = `
+    grid.innerHTML = featuredProject + `
       <div class="projects-error">
         <p>Couldn't load GitHub repositories right now.</p>
         <a href="https://github.com/AnusuyaSanjeevirajan" target="_blank">Browse GitHub Profile →</a>
